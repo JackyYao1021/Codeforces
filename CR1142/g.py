@@ -8,41 +8,34 @@ def solve():
     dic = Counter(arr)
     
     # recursively check if the rest can be formed
-    def check(fst, snd, dic, sub_crr):
-        start = len(ans)
-        for c in sub_crr:
-            key = 2 * snd + c - fst
-            
-            if dic[key] <= 0:
-                while len(ans) > start:
-                    dic[ans.pop()] += 1
-                return False
-            dic[key] -= 1
-            ans.append(key)
-            fst, snd = snd, key
-        print(*ans)
-        return True
-    
+    # pi = 2 * p_(i-1) - p_(i-2) + c_(i-2)
     
     for i in range(n):
-        for j in range(n):
+        for j in range(n):            
+            
             if i == j:
                 continue
-            dic[arr[i]] -= 1
-            dic[arr[j]] -= 1
+            ans = []
+            available = [True] * (n+1)
+            
             ans.append(arr[i])
             ans.append(arr[j])
-            # print(ans)
-            if check(arr[i], arr[j], dic, crr):
-                return
-            dic[arr[i]] += 1
-            dic[arr[j]] += 1
-            ans.pop()
-            ans.pop()
-    print(-1)
+            available[i+1] = False
+            available[j+1] = False
             
-
-    
+            while len(ans) < n:
+                next_val = 2 * ans[-1] - ans[-2] + crr[len(ans) - 2]            
+                if 0 < next_val <= n and available[next_val]:
+                    ans.append(next_val)
+                    available[next_val] = False
+                else:
+                    break
+                
+            if len(ans) == n:
+                print(" ".join(map(str, ans)))
+                return
+            
+    print(-1)
 
 
 if __name__ == "__main__":
